@@ -17,9 +17,9 @@ and
 
 The repository contains a few functions in the mmfunctions subdirectory along with the python __init__.py file to mark it as module.
 
-### What you need in a module
+#### What you need in a module
 
-As usual start with the dependencies to be imported. Analytics Service functions are built around pandas dataframes along with typical python modules to work with dates, numbers, matrices etc. Furthermore AS makes use of SQL databases to get date from and store results. Last but not least the basic 
+As usual start with the dependencies to be imported. Analytics Service functions are built around pandas dataframes along with typical python modules to work with dates, numbers, matrices etc. Furthermore AS makes use of SQL databases to get date from and store results. Last but not least the AS' data types and classes are available as the iotfunctions module.
 
 ```
 import datetime as dt
@@ -38,5 +38,8 @@ from iotfunctions.ui import UIMultiItem, UISingle ,UISingleItem, UIFunctionOutSi
 from iotfunctions.enginelog import EngineLogging
 ```
 
-The repository comes with two helper commands, `register.py` and 'unregister.py` to register the 
+The rest are the custom classes that actually make up the `mmfunctions` module.
 
+The repository also comes with two helper commands, `register.py` and 'unregister.py` to test and register the module with AS and to unregister the functions in the module one by one.
+
+Running `register.py test` with the additional parameter bypasses actual registration. Insteand it initializes an instance per class in the mmfunction module and runs the execute() method once.
