@@ -1,5 +1,5 @@
 
-Based on the following [article](https://charlesreid1.com/wiki/Pyreverse) I've created a class diagram for iotfunctions
+Based on the following [article](https://charlesreid1.com/wiki/Pyreverse) about pyreverse I've created a class diagram for iotfunctions. Please see [here](http://witkowskibartosz.com/blog/modelling-tools-for-software-pyreverse-for-bikingendorpines.html) for more background on software modelling tools and what they are good for.
 
 All it takes is to install pylint (which installs pyreverse along with it). Then navigate into the iotfunctions subdirectory and run
 
