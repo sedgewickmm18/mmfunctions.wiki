@@ -37,8 +37,15 @@ from iotfunctions import ui
 from iotfunctions.ui import UIMultiItem, UISingle ,UISingleItem, UIFunctionOutSingle, UIFunctionOutMulti
 from iotfunctions.enginelog import EngineLogging
 ```
+Right after that you'll find global logging setting and the package URL assignment
 
-The rest are the custom classes that actually make up the `mmfunctions` module.
+`PACKAGE_URL= "git+https://github.com/sedgewickmm18/mmfunctions@"`
+
+When registering a function or module, this variable tells the job where to install the code from - it runs pip install from the kubernetes cluster. 
+
+**Caveat:** There won't be any warning if it cannot install the code due to a typo ! Your job simply won't produce any data.
+
+The rest are the custom classes that actually make up the payload of `mmfunctions` module.
 
 The repository also comes with two helper commands, `register.py` and 'unregister.py` to test and register the module with AS and to unregister the functions in the module one by one.
 
