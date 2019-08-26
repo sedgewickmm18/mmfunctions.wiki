@@ -15,3 +15,17 @@ for this result:
 
 ![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classes_base.png)
 
+
+#### BaseTransformer
+
+The most prominent class family derives from BaseTransformer; this class is used to add, remove and modify columns to the time series data in the underlying SQL database. </br>
+In its simplest form it requires build_ui class method to define the interaction with the Analytics UI: these interactions allow to specify input and output columns and the class constructor's signature in turn depends on the specified columns. The `AggregateItemStatsT` example expects two input and one output column and computes the pearson correlation coefficient from the two input columns to determine the output. </br>
+Finally there is the execute() method that takes a pandas dataframe with at least these two columns (pipeline space optimization could strip all other content away to make the dataframe as small as possible).
+
+
+
+
+
+
+
+
