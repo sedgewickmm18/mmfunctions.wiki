@@ -22,11 +22,10 @@ The most prominent class family derives from BaseTransformer; this class is used
 In its simplest form it requires build_ui class method to define the interaction with the Analytics UI: these interactions allow to specify input and output columns and the class constructor's signature in turn depends on the specified columns. The `AggregateItemStatsT` example expects two input and one output column and computes the pearson correlation coefficient from the two input columns to determine the output. </br>
 Finally there is the execute() method that takes a pandas dataframe with at least these two columns (pipeline space optimization could strip all other content away to make the dataframe as small as possible).</br>
 
-<details><summary>Click to expand</summary>
+<details><summary>KMeans2D example</summary>
 <p>
 
 ```
-
 class KMeans2D(BaseTransformer):
     '''
     Fills a new column with the labels with K-Means centroids for the two input columns
@@ -80,15 +79,8 @@ class KMeans2D(BaseTransformer):
                 description='K-Means label'
                 ))
         return (inputs,outputs)
-
 ```
 
 </p>
 </details>
-
-
-
-
-
-
 
