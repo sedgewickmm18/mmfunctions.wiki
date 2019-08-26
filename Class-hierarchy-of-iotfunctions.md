@@ -20,8 +20,71 @@ for this result:
 
 The most prominent class family derives from BaseTransformer; this class is used to add, remove and modify columns to the time series data in the underlying SQL database. </br>
 In its simplest form it requires build_ui class method to define the interaction with the Analytics UI: these interactions allow to specify input and output columns and the class constructor's signature in turn depends on the specified columns. The `AggregateItemStatsT` example expects two input and one output column and computes the pearson correlation coefficient from the two input columns to determine the output. </br>
-Finally there is the execute() method that takes a pandas dataframe with at least these two columns (pipeline space optimization could strip all other content away to make the dataframe as small as possible).
+Finally there is the execute() method that takes a pandas dataframe with at least these two columns (pipeline space optimization could strip all other content away to make the dataframe as small as possible).</br>
 
+<details><summary>Click to expand</summary>
+<p>
+
+```
+
+class KMeans2D(BaseTransformer):
+    '''
+    Fills a new column with the labels with K-Means centroids for the two input columns
+    '''
+    def __init__(self, nr_centroids, input_item_1, input_item_2, label):
+        super().__init__()
+        self.nr_centroids = nr_centroids
+        self.input_item_1 = input_item_1
+        self.input_item_2 = input_item_2
+        self.label = label 
+
+    def execute(self, df):
+        dff = df[[self.input_item_1, self.input_item_2]]
+        
+        k_means = KMeans(init='k-means++', n_clusters = self.nr_centroids)
+
+        dff = dff.fillna(0)
+        #print (dff)
+
+        k_means.fit(dff)
+        df[self.label] = k_means.labels_
+
+        msg = 'KMeans20'
+        self.trace_append(msg)
+        return df
+
+    @classmethod
+    def build_ui(cls):
+        #define arguments that behave as function inputs
+        inputs = []
+        inputs.append(ui.UISingle(
+                name = 'nr_centroids',
+                datatype=int,
+                description = 'Number of centroids'
+                                              ))
+        inputs.append(ui.UISingleItem(
+                name = 'input_item_1',
+                datatype=float,
+                description = 'First column for correlation'
+                                              ))
+        inputs.append(ui.UISingleItem(
+                name = 'input_item_2',
+                datatype=float,
+                description = 'Second column for correlation'
+                                              ))
+        #define arguments that behave as function outputs
+        outputs = []
+        outputs.append(ui.UIFunctionOutSingle(
+                name = 'label',
+                datatype=int,
+                description='K-Means label'
+                ))
+        return (inputs,outputs)
+
+```
+
+</p>
+</details>
 
 
 
