@@ -47,4 +47,15 @@ The Analytics Service dashboard allows to introspect data, too, but it doesn't f
 
 _show AS dashboard instance_
 
+Now we try to apply linear regression to MaxTemp as dependent variable to MinTemp.
+
+Let 'massage' the data first
+
+![massage](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%207.png)
+
+and turn the two relevant columns into two arrays X and y.
+
+Next split these two arrays into a training and test set
+
+![massage](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%208.png)
 
