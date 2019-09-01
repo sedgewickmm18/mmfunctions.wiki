@@ -96,4 +96,8 @@ with y1_predicted now established.
 
 Last we plot our predictions
 
-![predict2](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20e.png)
+![predict2](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20f.png)
+
+and how the predicted linear function fits the scatter plot of the measured max temperature values.
+
+![plot4](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20g.png)
