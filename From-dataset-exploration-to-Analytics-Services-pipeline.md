@@ -4,6 +4,8 @@ It is based on a data set on weather conditions during WWII found [here](https:/
 The challenge and a solution has been covered extensively in Nagesh Singh Chauhan's article in Towards Datascience ["A beginner’s guide to Linear Regression in Python with Scikit-Learn"](https://towardsdatascience.com/a-beginners-guide-to-linear-regression-in-python-with-scikit-learn-83a8f7ae2b4f). I'm merely retracing the steps in this article to show the path from exploring the characteristics/features of a dataset to extracting features periodically in an Analytics Service job.
 I'm also omitting Nagesh's theory of linear regression here, diving directly into the code.
 
+For the full notebook see [here](https://github.com/sedgewickmm18/mmfunctions/raw/master/LinearRegression.ipynb)
+
 As usual we start with importing python modules we need later.
 
 ![import](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%201.png)
@@ -51,11 +53,47 @@ Now we try to apply linear regression to MaxTemp as dependent variable to MinTem
 
 Let 'massage' the data first
 
-![massage](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%207.png)
+![massage](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%208.png)
 
 and turn the two relevant columns into two arrays X and y.
 
 Next split these two arrays into a training and test set
 
-![massage](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%208.png)
+![massage](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%209.png)
 
+and train our linear regression
+
+![train](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20a.png)
+
+The AS equivalent would be the simple call to an estimator
+
+```
+estimator.SimpleRegressor(
+                        features = ['X_train'],
+                        targets = ['y_train'],
+                        predictions = ['y1_predicted']),
+```
+with predictions empty where the Regressor stores its predictors after training. Note that features and targets are pandas dataframe columns that the estimator class turns into arrays.
+
+
+Training results into a intercept (constant) and coefficient (gradient).
+
+![train results](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20b.png)
+
+Now predict on the test set
+
+![predict](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20c.png)
+![predict2](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20d.png)
+
+This is equivalent to AS
+```
+estimator.SimpleRegressor(
+                        features = ['X_test'],
+                        targets = ['y_test'],
+                        predictions = ['y1_predicted']),
+```
+with y1_predicted now established.
+
+Last we plot our predictions
+
+![predict2](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20e.png)
