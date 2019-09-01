@@ -1,0 +1,50 @@
+The approach is derived from a kaggle challenge "Weather Conditions in World War Two: Is there a relationship between the daily minimum and maximum temperature? Can you predict the maximum temperature given the minimum temperature?" 
+It is based on a data set on weather conditions during WWII found [here](https://www.kaggle.com/smid80/weatherww2)
+
+The challenge and a solution has been covered extensively in Nagesh Singh Chauhan's article in Towards Datascience ["A beginner’s guide to Linear Regression in Python with Scikit-Learn"](https://towardsdatascience.com/a-beginners-guide-to-linear-regression-in-python-with-scikit-learn-83a8f7ae2b4f). I'm merely retracing the steps in this article to show the path from exploring the characteristics/features of a dataset to extracting features periodically in an Analytics Service job.
+I'm also omitting Nagesh's theory of linear regression here, diving directly into the code.
+
+As usual we start with importing python modules we need later.
+
+![import](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%201.png)
+
+This is equivalent to the initial lines of an Analytics Service pipeline function - major difference are the AS specific metadata, logging and the absence of plotting modules.
+
+```
+import json
+import logging
+import numpy as np
+from sqlalchemy import Column, Integer, String, Float, DateTime, Boolean, func
+from iotfunctions import bif
+from iotfunctions.metadata import EntityType
+from iotfunctions.db import Database
+from iotfunctions.enginelog import EngineLogging
+from iotfunctions import estimator
+import datetime as dt
+```
+
+
+Next step is loading the data into a pandas dataframe
+
+![load](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%202.png)
+
+The AS job step already has its data in a data frame unless it's a data source itself.
+
+
+Now we start exploring the data in our notebook
+
+![explore1](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%203.png)
+
+It's a matrix with 31 columns and 119040 rows. Now we look at the content 
+
+![explore2](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%204.png)
+
+and plot the data 
+
+![plot](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%205.png)
+
+The Analytics Service dashboard allows to introspect data, too, but it doesn't focus on data science explorative approaches.
+
+_show AS dashboard instance_
+
+
