@@ -131,3 +131,21 @@ This is the model tuning workflow built into the Analytics Services estimators
 and it's called cross validation because training data again is split in multiple ways to validate training results
 
 <img alt="Crossvalidation" src="https://scikit-learn.org/stable/_images/grid_search_cross_validation.png" height="50%" width="50%">
+
+According to Sonya Sawtelle's [article](https://sdsawtelle.github.io/blog/output/week2-andrew-ng-machine-learning-with-python.html) a "good" value for the number of iteration is `1000000 / n` with n being the size of the training array.
+
+In our case n is 95232, so we might have gotten away with 11 iterations instead of 1000. I did just that
+
+```
+sgdregressor.set_params(max_iter = np.ceil(10**6 / len(y_train)))
+sgdregressor.fit(X_train, y_train.reshape(-1,)) 
+y_pred = sgdregressor.predict(X_test)
+plt.scatter(X_test, y_test,  color='gray')
+plt.plot(X_test, y_pred, color='red', linewidth=2)
+plt.show()
+```
+
+Confirming the results the plots all look alike, so indeed 11 iterations had been good enough.
+
+Furthermore Sonya also observed that normal linear regression is often good enough and then there is not much benefit of SGD over linear regression. This is also the case with our WWII weather data set.
+
