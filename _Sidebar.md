@@ -6,4 +6,4 @@
 
 [From dataset exploration to Analytics Services Pipeline](https://github.com/sedgewickmm18/mmfunctions/wiki/From-dataset-exploration-to-Analytics-Services-pipeline)
 
-[Explort Analytics Service data in a notebook](https://github.com/sedgewickmm18/mmfunctions/wiki/Explore-Analytics-Service-data-in-a-notebook)
+[Explore Analytics Service data in a notebook](https://github.com/sedgewickmm18/mmfunctions/wiki/Explore-Analytics-Service-data-in-a-notebook)
