@@ -125,9 +125,9 @@ The Analytics Service BaseRegressor compares stochastic gradient descent with gr
 
 For more on cross validation to tune a model, i.e. find suitable parameters, see [here](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation). 
 
-This is the rough workflow
-
-![Tune your model](https://scikit-learn.org/stable/_images/grid_search_workflow.png)
+This is the model tuning workflow built into the Analytics Services estimators
+<img alt="Tune your model" src="https://scikit-learn.org/stable/_images/grid_search_workflow.png" height="50%" width="50%">
 
 and it's called cross validation because training data again is split in multiple ways to validate training results
-![Crossvalidation](https://scikit-learn.org/stable/_images/grid_search_cross_validation.png)
+
+<img alt="Crossvalidation" src="https://scikit-learn.org/stable/_images/grid_search_cross_validation.png" height="50%" width="50%">
