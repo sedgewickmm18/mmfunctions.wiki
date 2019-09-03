@@ -120,3 +120,14 @@ Now predict max temperature from min temp with the SGD regressor and show result
 ![plot 3](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20j.png)
 
 ![plot 4](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20k.png)
+
+The Analytics Service BaseRegressor compares stochastic gradient descent with gradient boosted regressor run with different learning rates, loss function etc. against the r2 metrics (as above). It employs randomized search cross validation to find the best parameter set. 
+
+For more on cross validation to tune a model, i.e. find suitable parameters, see [here](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation). 
+
+This is the rough workflow
+
+![Tune your model](https://scikit-learn.org/stable/_images/grid_search_workflow.png)
+
+and it's called cross validation because training data again is split in multiple ways to validate training results
+![Crossvalidation](https://scikit-learn.org/stable/_images/grid_search_cross_validation.png)
