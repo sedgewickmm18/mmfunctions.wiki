@@ -1,6 +1,8 @@
 While Analytics Service offers an `Explore` Tab to analyse data, it might be worthwhile to employ notebooks to get a deeper understanding of the present data as raw event data is accumulated in DB2 (or alternative SQL database).
 
-The typical analytic python libraries such as pandas and sklearn should have been installed already. Also we need the Analytics Services functions package from its github [repository](https://github.com/ibm-watson-iot/functions)
+The typical analytic python libraries such as pandas and sklearn should have been installed already. Also we need the Analytics Services functions package from its github [repository](https://github.com/ibm-watson-iot/functions).
+
+For the full notebook see [here](https://github.com/sedgewickmm18/mmfunctions/raw/master/AS-data-exploration.ipynb), for a simple way to run Jupyter locally you could use the Jupyter container found [here](https://hub.docker.com/r/jupyter/datascience-notebook/).
 
 Then start with importing the libraries
 
