@@ -4,13 +4,13 @@ It is based on a data set on weather conditions during WWII found [here](https:/
 The challenge and a solution has been covered extensively in Nagesh Singh Chauhan's article in Towards Datascience ["A beginner’s guide to Linear Regression in Python with Scikit-Learn"](https://towardsdatascience.com/a-beginners-guide-to-linear-regression-in-python-with-scikit-learn-83a8f7ae2b4f). I'm merely retracing the steps in this article to show the path from exploring the characteristics/features of a dataset to extracting features periodically in an Analytics Service job.
 I'm also omitting Nagesh's theory of linear regression here, diving directly into the code.
 
-For the full notebook see [here](https://github.com/sedgewickmm18/mmfunctions/raw/master/LinearRegression.ipynb)
+For the full notebook see [here](https://github.com/sedgewickmm18/mmfunctions/raw/master/LinearRegression.ipynb), for a simple way to run Jupyter locally you could use the Jupyter container found [here](https://hub.docker.com/r/jupyter/datascience-notebook/).
 
 As usual we start with importing python modules we need later.
 
 ![import](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%201.png)
 
-This is equivalent to the initial lines of an Analytics Service pipeline function - major difference are the AS specific metadata, logging and the absence of plotting modules.
+This is equivalent to the initial lines of an Analytics Service pipeline function - major difference are the AS specific metadata, logging and the absence of plotting modules. The pipeline functions are run in a container with prereqs like sklearn or sqlalchemy already installed.
 
 ```
 import json
@@ -26,7 +26,7 @@ import datetime as dt
 ```
 
 
-Next step is loading the data into a pandas dataframe
+Next step is loading the data into a pandas dataframe. Note that we have tell the csv reader how to interpret the data type in certain columns: we turn them into objects and leave them alone.
 
 ![load](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%202.png)
 
@@ -65,18 +65,21 @@ and train our linear regression
 
 ![train](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20a.png)
 
-The AS equivalent would be the simple call to an estimator
+The AS equivalent would be the simple call to an estimator - keeping aside the fact that the SimpleRegressor estimator employ more complex approaches like gradient boosting regressor and stochastic gradient descent and even compares the results before storing the model with the best predictions.
 
 ```
-estimator.SimpleRegressor(
+estimator.BaseRegressor(
                         features = ['X_train'],
                         targets = ['y_train'],
                         predictions = ['y1_predicted']),
 ```
-with predictions empty where the Regressor stores its predictors after training. Note that features and targets are pandas dataframe columns that the estimator class turns into arrays.
+with predictions empty where the Regressor stores its predictors *after* training. Estimators take care of dropping NaNs in features, targets and predictions before turning these pandas dataframe columns into numpy arrays for the sklearn regression module.
+Training data, in this case slope/coefficient and constant/intercept, are stored in Cloud Object Store. If empty the SimpleRegressor interprets features and targets as training data. You can drop the existing model prior to triggering a retraining.
+As stated before SimpleRegressors run two methods and compare their results using the r2_metrics, i.e.
 
+![train results](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20h.png)
 
-Training results into a intercept (constant) and coefficient (gradient).
+In our simple linear regression approach training results into a intercept (constant) and coefficient (gradient).
 
 ![train results](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20b.png)
 
@@ -101,3 +104,19 @@ Last we plot our predictions
 and how the predicted linear function fits the scatter plot of the measured max temperature values.
 
 ![plot4](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20g.png)
+
+#### Use stochastic gradient descent
+
+See [wikipedia](https://en.wikipedia.org/wiki/Stochastic_gradient_descent) for a good explanation of it, we dive right in the middle.
+
+We use the same training data and run 1000 SGD iterations 
+
+*ToDo:* Explain the SDG parameters.
+
+![sgd regressor](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20i.png)
+
+Now predict max temperature from min temp with the SGD regressor and show results
+
+![plot 3](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20j.png)
+
+![plot 4](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook%20k.png)
