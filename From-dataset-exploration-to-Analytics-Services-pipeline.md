@@ -1,5 +1,5 @@
 The approach is derived from a kaggle challenge "Weather Conditions in World War Two: Is there a relationship between the daily minimum and maximum temperature? Can you predict the maximum temperature given the minimum temperature?" 
-It is based on a data set on weather conditions during WWII found [here](https://www.kaggle.com/smid80/weatherww2)
+It is based on a data set on weather conditions during WWII found [here](https://www.kaggle.com/smid80/weatherww2) and a copy has been uploaded to this git repository.
 
 The challenge and a solution has been covered extensively in Nagesh Singh Chauhan's article in Towards Datascience ["A beginner’s guide to Linear Regression in Python with Scikit-Learn"](https://towardsdatascience.com/a-beginners-guide-to-linear-regression-in-python-with-scikit-learn-83a8f7ae2b4f). I'm merely retracing the steps in this article to show the path from exploring the characteristics/features of a dataset to extracting features periodically in an Analytics Service job.
 I'm also omitting Nagesh's theory of linear regression here, diving directly into the code.
