@@ -56,3 +56,26 @@ Same story for travel time and speed
 Travel time is surprisingly well distributed - which it actually is since we generated the data as normally distributed.
 
 ![plot](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook17.png)
+
+#### Reading raw IoT data
+
+This example reads data from an entire day from DB2 into the notebook - for the full notebook please see [here](https://github.com/sedgewickmm18/mmfunctions/raw/master/AS-raw-data-exploration.ipynb).
+
+```
+table = db.get_table("IOT_SIVASENSORTYPE1")
+start_ts = dt.datetime.utcnow() - dt.timedelta(days=1)
+end_ts = dt.datetime.utcnow()
+df = db.read_table(table, None, None, None, "publishedtime", start_ts, end_ts)
+```
+
+The sensors generated almost 7000 events
+
+![shape](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook21.png)
+
+with temperature, humidity and pressure as main metrics
+
+![describe](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook22.png)
+
+Maybe temperature and humidity are related; let's have a closer look at their bivariate distribution
+
+![bivariate](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook23.png)
