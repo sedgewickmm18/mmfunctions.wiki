@@ -1,7 +1,7 @@
 
 For the full notebook see [here](https://github.com/sedgewickmm18/mmfunctions/raw/master/WhatIsInMyPipeline.ipynb), for a simple way to run Jupyter locally you could use the Jupyter container found [here](https://hub.docker.com/r/jupyter/datascience-notebook/).
 
-Let's install networkx first 
+Let's install networkx first
 
 ![install](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook31.png)
 
@@ -44,7 +44,7 @@ But now we narrow down on a particular entity
 
 ![entities](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook36.png)
 
-and pretty-print the contents
+and pretty-print its contents
 
 ![entities](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook37.png)
 
@@ -56,9 +56,8 @@ to get an overview on metrics and derived metrics
 
 ![entities](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook39.png)
 
-Finally let's plot the network graph of dependent derived metrics (for example aa_pearson depends on speed and torque).
+Finally let's plot the network graph of dependent derived metrics; for example aa_pearson depends on speed and torque.
 
-![entities](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook3a.png)
 ```
 dataItems = engineInputJson['dataItems']
 
@@ -88,9 +87,9 @@ G.remove_nodes_from(list(nx.isolates(G)))
 plt.figure(figsize=(7,5))
 pos = nx.spring_layout(G)
 nx.draw(G, with_labels = True, font_size=14)
-#for p in pos:  # raise text positions
-#    pos[p][1] += 0.07
-#nx.draw_networkx_labels(G, pos)
 plt.show()
 ```
+
+![entities](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook3a.png)
+
 
