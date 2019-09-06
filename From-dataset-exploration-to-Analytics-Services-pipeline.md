@@ -149,3 +149,4 @@ Confirming the results the plots all look alike, so indeed 11 iterations had bee
 
 Furthermore Sonya also observed that normal linear regression is often good enough and then there is not much benefit of SGD over linear regression. This is also the case with our WWII weather data set.
 
+See [here](https://github.com/sedgewickmm18/mmfunctions/wiki/WW-II-weather-data-and-the-AS-estimators) for a continuation.
