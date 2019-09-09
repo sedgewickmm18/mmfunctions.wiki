@@ -123,6 +123,8 @@ Now predict max temperature from min temp with the SGD regressor and show result
 
 The Analytics Service BaseRegressor compares stochastic gradient descent with gradient boosted regressor run with different learning rates, loss function etc. against the r2 metrics (as above). It employs randomized search cross validation to find the best parameter set. 
 
+Using this approach for our univariate problem is overkill since we have a closed form to find the optimal solution and do not need an iterative approximation. Nevertheless, let's exercise the steps:
+
 For more on cross validation to tune a model, i.e. find suitable parameters, see [here](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation). 
 
 This is the model tuning workflow built into the Analytics Services estimators
@@ -147,6 +149,6 @@ plt.show()
 
 Confirming the results the plots all look alike, so indeed 11 iterations had been good enough.
 
-Furthermore Sonya also observed that normal linear regression is often good enough and then there is not much benefit of SGD over linear regression. This is also the case with our WWII weather data set.
+Furthermore Sonya also observed that normal linear regression is often good enough and then there is not much benefit of SGD over linear regression even in the multivariate case.
 
 See [here](https://github.com/sedgewickmm18/mmfunctions/wiki/WW-II-weather-data-and-the-AS-estimators) for a continuation.
