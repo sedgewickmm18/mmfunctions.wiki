@@ -109,6 +109,8 @@ and how the predicted linear function fits the scatter plot of the measured max 
 
 See [wikipedia](https://en.wikipedia.org/wiki/Stochastic_gradient_descent) for a good explanation of it, we dive right in the middle.
 
+Using this approach for our univariate problem is bit of overkill since we have a closed form to find the optimal solution and do not need an iterative approximation. Nevertheless, let's go through this exercise:
+
 We use the same training data and run 1000 SGD iterations 
 
 *ToDo:* Explain the SDG parameters.
@@ -123,7 +125,7 @@ Now predict max temperature from min temp with the SGD regressor and show result
 
 The Analytics Service BaseRegressor compares stochastic gradient descent with gradient boosted regressor run with different learning rates, loss function etc. against the r2 metrics (as above). It employs randomized search cross validation to find the best parameter set. 
 
-Using this approach for our univariate problem is overkill since we have a closed form to find the optimal solution and do not need an iterative approximation. Nevertheless, let's exercise the steps:
+
 
 For more on cross validation to tune a model, i.e. find suitable parameters, see [here](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation). 
 
