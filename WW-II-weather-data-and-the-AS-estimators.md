@@ -172,7 +172,7 @@ The global `result` variable now holds normalized temperature values and predict
 
 ![results](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook2a1.png)
 
-The BaseRegressor class, super class of SimpleRegressor used here ,defines 2 estimators, gradient boosted regressor and stochastic gradient descent, and a parameter space for both algorithms. It then runs random forest cross validation 5 times (experiments_per_execution) to find the best model for each estimator. 
+The BaseRegressor class, super class of SimpleRegressor used here ,defines 2 estimators, gradient boosted regressor and stochastic gradient descent, and a parameter space for both algorithms. It then runs random forest cross validation 5 times (experiments_per_execution) to find the best model for each estimator. For more details about searching for the best model, resp. hyperparameter tuning, see [here](https://towardsdatascience.com/hyperparameter-tuning-the-random-forest-in-python-using-scikit-learn-28d2aa77dd74)
 
 Currently I haven't specified any _valid_ credentials to Cloud Object Store so the model data from training is not saved.
 
