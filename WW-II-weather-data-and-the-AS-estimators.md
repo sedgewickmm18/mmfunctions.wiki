@@ -1,3 +1,4 @@
+For the related notebook please see [here](https://github.com/sedgewickmm18/mmfunctions/raw/master/AS-ww2-weatherdata.ipynb)
 
 To drive an estimator with the weather data example from the section before, we need even more libraries imported.
 
