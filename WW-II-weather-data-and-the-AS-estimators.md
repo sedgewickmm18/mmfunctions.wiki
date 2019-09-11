@@ -168,6 +168,13 @@ et.exec_local_pipeline(start_ts = start_date, **job_settings)
 
 Output is found in the notebook's current directory. In my example this is auto_trace_weather_20190906072904.json in `~/src/jupyter`.
 
-Currently I haven't specified any valid credentials to Cloud Object Store so the model data from training is not saved.
+The global `result` variable now holds normalized temperature values and predictions for the maximal temperature for 4 iterations to find the model with the best fit. These particular iterations are caused by Jobcontroller chunking with a default chunk size of 7 days, so we end up with 4 runs.
+
+![results](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook2a1.png)
+
+The BaseRegressor class, super class of SimpleRegressor used here ,defines 2 estimators, gradient boosted regressor and stochastic gradient descent, and a parameter space for both algorithms. It then runs random forest cross validation 5 times (experiments_per_execution) to find the best model for each estimator. 
+
+Currently I haven't specified any _valid_ credentials to Cloud Object Store so the model data from training is not saved.
+
 
 As stated before the problem is quite artificial - for univariate problems like forecasting max temperature from min temperature plain linear regression would be the preferred approach.
