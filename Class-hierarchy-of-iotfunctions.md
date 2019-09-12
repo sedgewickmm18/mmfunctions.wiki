@@ -84,3 +84,8 @@ class KMeans2D(BaseTransformer):
 </p>
 </details>
 
+### Pipeline
+
+Applying the same approach to the pipeline classes yields the following class hierarchy
+
+![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classes_pipeline.png)
