@@ -90,9 +90,17 @@ Applying the same approach to the pipeline classes yields the following class hi
 
 <img text="class hierarchy" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classes_pipelineC.png" width="100%" height="100%"/>
 
+</br></br>
 Zooming in on the job controller
 
 ![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline2.png)
+
+shows 3 prominent instance variables, Db2DataWriter, DataAggregator and DataMerge. These 3 classes implement
+
+* how data from previous pipeline steps is merged with the results of the most recent execution. Data for that purpose is kept in memory in dataframes.
+* how data is aggregated along a pandas dataframes groupby/apply method
+* how data after merging and aggregation is written to a SQL database
+
 
 ![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline1.png)
 
