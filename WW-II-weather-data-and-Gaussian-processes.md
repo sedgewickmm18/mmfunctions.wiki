@@ -13,6 +13,20 @@ Note that Gaussian processes require a lot of computational power for a large se
 
 
 
+#### Background
+
+* [Gaussian Processes for little data](https://medium.com/panoramic/gaussian-processes-for-little-data-2501518964e4) starts with explaining OLS (ordinary least square) across a parameter space (parameters of a polynomial). Then he moves to his main subject, the non-parametric GP and explains the mathematical background. Furthermore he shows how to implement the covariance matrix based on the radial basis kernel.
+
+* [Gaussian Processes are not so fancy](https://planspace.org/20181226-gaussian_processes_are_not_so_fancy/) is a more lightweight introduction to the subject.
+
+* [Gaussian Process and Big Data](https://arxiv.org/pdf/1807.01065.pdf) deals with scaling Gaussian Processes for big data with lots of observation points.
+
+* [Visual Exploration of Gaussian Processes](https://distill.pub/2019/visual-exploration-gaussian-processes/) is the most aesthetically appealing article.
+
+*[Tutorial](http://krasserm.github.io/2018/03/19/gaussian-processes/) with lots of examples how to plot data.
+
+*[Tutorial](http://keyonvafa.com/gp-tutorial/)
+
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mi>&#x03B2;<!-- β --></mi>
   <mo>=</mo>
@@ -37,21 +51,8 @@ Note that Gaussian processes require a lot of computational power for a large se
   <mi>Y</mi>
 </math>
 
-#### Background
 
-* [Gaussian Processes for little data](https://medium.com/panoramic/gaussian-processes-for-little-data-2501518964e4) starts with explaining OLS (ordinary least square) across a parameter space (parameters of a polynomial). Then he moves to his main subject, the non-parametric GP and explains the mathematical background. Furthermore he shows how to implement the covariance matrix based on the radial basis kernel.
-
-[Gaussian Processes are not so fancy](https://planspace.org/20181226-gaussian_processes_are_not_so_fancy/) is a more lightweight introduction to the subject.
-
-[Gaussian Process and Big Data](https://arxiv.org/pdf/1807.01065.pdf) deals with scaling Gaussian Processes for big data with lots of observation points.
-
-[Visual Exploration of Gaussian Processes](https://distill.pub/2019/visual-exploration-gaussian-processes/) is the most aesthetically appealing article.
-
-[Tutorial](http://keyonvafa.com/gp-tutorial/)
-[Tutorial](http://krasserm.github.io/2018/03/19/gaussian-processes/) with lots of examples how to plot data.
-
-
-####
+#### Hands-on
 
 As usual we kick of the notebook by importing libraries we need.
 
@@ -88,14 +89,31 @@ dataset.shape
 
 The last statement should return `(119040, 31)`
 
+We have now the following data
 
+![weather data](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/notebook2a2.png)
+
+that we have to 'massage' a bit
+
+```
+#prepare data, sort by minimal temperature and turn X,y into a function
+df = dataset[['MinTemp','Precip','MaxTemp']]
+#just take the first 1000 values - the full dataset takes way too much memory
+X = df.values[:,0:-1]  # features MinTemp & Precip
+y = df.values[:,1]  # target
+X_train = df.head(1000).values[:,0:-1]
+y_train = df.head(1000).values[:,1]
+#X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+```
+
+before we dive right into Gaussian Processes.
 
 ```
 np.random.seed(1)
 
 #Predict max temp from min temp and precipitation
 kernel = C(1.0, (1e-3, 1e3)) * RBF(10, (1e-2, 1e2))
-#kernel = C(1.0, (1e-3, 1e3)) * ExpSineSquared()
+
 gp = GaussianProcessRegressor(kernel=kernel, n_restarts_optimizer=9)
 
 gp.fit(X_train, y_train)
@@ -103,4 +121,53 @@ gp.fit(X_train, y_train)
 print (gp.score(X_train, y_train))
 
 y_pred, sigma = gp.predict(X, return_std=True)
+
+# Back to a dataframe
+dfnew = pd.DataFrame({'MinTemp': X[:,0], 'Precip': X[:,1], 'MaxTemp': y[:], 'MaxPred': y_pred})
+
+# and predict for the training data only
+y_predT, sigma = gp.predict(X_train, return_std=True)
 ```
+
+Plotting observations and predictions for training data yields with
+
+```
+# Gaussian doesn't like values below 0 !!!
+plt.figure(figsize=[10,7])
+
+plt.plot(X_train[:,0], y_train, 'r.', markersize=10, label='MinTemp')
+plt.plot(X_train[:,1], y_train, 'g.', markersize=10, label='Precipitation')
+plt.plot(X_train[:,0], y_predT, 'b-', label='Prediction')
+plt.plot(X_train[:,1], y_train, 'y-', markersize=10, label='Prediction2')
+#plt.fill(np.concatenate([X, X[::-1]]),
+#         np.concatenate([y_pred - 1.9600 * sigma,
+#                       (y_pred + 1.9600 * sigma)[::-1]]),
+#         alpha=.5, fc='b', ec='None')
+#         alpha=.5, fc='b', ec='None', label='95% confidence interval')
+plt.xlabel('$MinTemp$')
+plt.ylabel('$MaxTemp$')
+plt.ylim(-10, 35)
+plt.xlim(-10, 35)
+plt.legend(loc='upper right')
+```
+
+yields 
+
+![plot](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/notebook2a3.png)
+
+Let's see how good we predict non-training data with
+
+```
+df1 = dfnew.head(30) + 40 # lift by 40 for strictly positive numbers
+df1.plot(kind='bar',figsize=(16,10))
+plt.grid(which='major', linestyle='-', linewidth='0.5', color='green')
+plt.grid(which='minor', linestyle=':', linewidth='0.5', color='black')
+plt.show()
+```
+to generate the following plot.
+
+![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/notebook2a4.png)
+
+Last little plot shows we're doing quite good
+
+![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/notebook2a5.png)
