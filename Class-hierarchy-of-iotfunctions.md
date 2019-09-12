@@ -90,7 +90,14 @@ Applying the same approach to the pipeline classes yields the following class hi
 
 <img text="class hierarchy" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classes_pipelineC.png" width="100%" height="100%"/>
 
+Zooming in on the job controller
 
+![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline2.png)
+
+![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline1.png)
+
+<!--
 Here the full class hierarchy with members.
 
-![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classes_pipeline.png)
+![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline1.png)
+-->
