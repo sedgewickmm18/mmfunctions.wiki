@@ -23,9 +23,9 @@ Note that Gaussian processes require a lot of computational power for a large se
 
 * [Visual Exploration of Gaussian Processes](https://distill.pub/2019/visual-exploration-gaussian-processes/) is the most aesthetically appealing article.
 
-*[Tutorial](http://krasserm.github.io/2018/03/19/gaussian-processes/) with lots of examples how to plot data.
+* [Tutorial](http://krasserm.github.io/2018/03/19/gaussian-processes/) with lots of examples how to plot data.
 
-*[Tutorial](http://keyonvafa.com/gp-tutorial/)
+* [Tutorial](http://keyonvafa.com/gp-tutorial/)
 
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mi>&#x03B2;<!-- β --></mi>
@@ -91,7 +91,7 @@ The last statement should return `(119040, 31)`
 
 We have now the following data
 
-![weather data](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/notebook2a2.png)
+![weather data](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a2.png)
 
 that we have to 'massage' a bit
 
@@ -153,7 +153,7 @@ plt.legend(loc='upper right')
 
 yields 
 
-![plot](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/notebook2a3.png)
+![plot](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a3.png)
 
 Let's see how good we predict non-training data with
 
@@ -166,8 +166,8 @@ plt.show()
 ```
 to generate the following plot.
 
-![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/notebook2a4.png)
+![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a4.png)
 
 Last little plot shows we're doing quite good
 
-![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/notebook2a5.png)
+![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a5.png)
