@@ -100,9 +100,9 @@ that we have to 'massage' a bit
 df = dataset[['MinTemp','Precip','MaxTemp']]
 #just take the first 1000 values - the full dataset takes way too much memory
 X = df.values[:,0:-1]  # features MinTemp & Precip
-y = df.values[:,1]  # target
+y = df.values[:,2]  # target
 X_train = df.head(1000).values[:,0:-1]
-y_train = df.head(1000).values[:,1]
+y_train = df.head(1000).values[:,2]
 #X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
 ```
 
@@ -129,7 +129,9 @@ dfnew = pd.DataFrame({'MinTemp': X[:,0], 'Precip': X[:,1], 'MaxTemp': y[:], 'Max
 y_predT, sigma = gp.predict(X_train, return_std=True)
 ```
 
-Plotting observations and predictions for training data yields with
+Sigma is `0.5901525736283517` so our R<sup>2</sup> score is rather mediocre
+
+Plotting observations and predictions for training data with
 
 ```
 # Gaussian doesn't like values below 0 !!!
@@ -168,8 +170,23 @@ to generate the following plot.
 
 ![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a4.png)
 
-Last little plot shows we're doing quite good
+Last little plot shows we're doing so lala
 
 ![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a5.png)
+
+Linear regression is better ;-)
+
+3-d plotting of MinTemp, Precipitation and MaxTemp exhibits a rough linear relationship between the 2 temperature values (as expected).
+
+```
+from matplotlib import cm
+from mpl_toolkits.mplot3d import axes3d
+fig = plt.figure(figsize=(10,10))
+ax = fig.add_subplot(111, projection='3d')
+ax.plot_trisurf(df['MinTemp'], df['Precip'],df['MaxTemp'], cmap = cm.coolwarm, linewidth=0.2)
+plt.show
+```
+
+![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a6.png)
 
 The mmfunction module also contains a `GaussianProcess` subclass of `BaseEstimatorFunction`. Run `./register.py test` to execute a rather senseless run with over a one-dimensional feature space - it's test case number 4. 
