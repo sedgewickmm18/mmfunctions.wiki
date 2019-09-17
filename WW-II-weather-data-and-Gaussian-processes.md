@@ -171,3 +171,5 @@ to generate the following plot.
 Last little plot shows we're doing quite good
 
 ![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a5.png)
+
+The mmfunction module also contains a `GaussianProcess` subclass of `BaseEstimatorFunction`. Run `./register.py test` to execute a rather senseless run with over a one-dimensional feature space - it's test case number 4. 
