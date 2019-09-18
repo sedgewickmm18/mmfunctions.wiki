@@ -195,7 +195,7 @@ plt.show
 ![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a6.png)
 
 After cleansing data and removing rows where MinTemp > MaxTemp with `df = df1[~(df1['MinTemp'] > df1['MaxTemp'])]  # strip rows where MinTemp > MaxTemp` and taking the first 3000 elements as training data results are slightly better. 
-BTW, fitting (training) took quite long time, i.e. ~30 mins - complexity of O(n<sup>3</sup) shows off. As a result training, especially training with multiple parameters, for example different kernels to find the best one via cross validation, is not the kind of function you want to run synchronously in your pipeline.
+BTW, fitting (training) took quite long time, i.e. ~30 mins - complexity of O(n<sup>3</sup>) shows off. As a result training, especially training with multiple parameters, for example different kernels to find the best one via cross validation, is not the kind of function you want to run synchronously in your pipeline.
 
 
 The mmfunction module also contains a `GaussianProcess` subclass of `BaseEstimatorFunction`. Run `./register.py test` to execute a rather run with over a one-dimensional feature space to generate column5 with its predictions - it's test case number 4. It's just there to show the plain "mechanics".
