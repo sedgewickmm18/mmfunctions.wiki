@@ -27,6 +27,11 @@ Note that Gaussian processes require a lot of computational power for a large se
 
 * [Tutorial](http://keyonvafa.com/gp-tutorial/)
 
+* [Explains how to use the typical python packages](https://blog.dominodatalab.com/fitting-gaussian-process-models-python/)
+
+* [My favorite for the mathematical background](http://www.robots.ox.ac.uk/~seminars/seminars/Extra/2012_30_08_MichaelOsborne.pdf) 
+A copy of it is found in this github repo [here](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/references/2012_30_08_MichaelOsborne.pdf)
+
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
   <mi>&#x03B2;<!-- β --></mi>
   <mo>=</mo>
@@ -189,4 +194,8 @@ plt.show
 
 ![plot2](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Notebook2a6.png)
 
-The mmfunction module also contains a `GaussianProcess` subclass of `BaseEstimatorFunction`. Run `./register.py test` to execute a rather senseless run with over a one-dimensional feature space - it's test case number 4. 
+After cleansing data and removing rows where MinTemp > MaxTemp with `df = df1[~(df1['MinTemp'] > df1['MaxTemp'])]  # strip rows where MinTemp > MaxTemp` and taking the first 3000 elements as training data results are slightly better. 
+BTW, fitting (training) took quite long time, i.e. ~30 mins - complexity of O(n<sup>3</sup) shows off. As a result training, especially training with multiple parameters, for example different kernels to find the best one via cross validation, is not the kind of function you want to run synchronously in your pipeline.
+
+
+The mmfunction module also contains a `GaussianProcess` subclass of `BaseEstimatorFunction`. Run `./register.py test` to execute a rather run with over a one-dimensional feature space to generate column5 with its predictions - it's test case number 4. It's just there to show the plain "mechanics".
