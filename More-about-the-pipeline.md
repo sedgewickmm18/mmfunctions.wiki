@@ -88,6 +88,10 @@ df = et.generate_data()
 
 The data is reflected in the database and locally in the EntityType instance `et`.
 
+A quick glance at DBeaver shows
+
+![data in db](https://github.com/sedgewickmm18/mmfunctions/raw/master/images/Notebook2b1.png). 
+
 We can read it back from the database and compare it with the original data.
 
 ```
