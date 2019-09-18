@@ -6,6 +6,8 @@
 
 [From dataset exploration to Analytics Services Pipeline](https://github.com/sedgewickmm18/mmfunctions/wiki/From-dataset-exploration-to-Analytics-Services-pipeline)
 
+&nbsp;&nbsp;&nbsp;&nbsp; [More about the pipeline](https://github.com/sedgewickmm18/mmfunctions/wiki/More-about-the-pipeline)
+
 &nbsp;&nbsp;&nbsp;&nbsp; [WWII weather data and AS estimators](https://github.com/sedgewickmm18/mmfunctions/wiki/WW-II-weather-data-and-the-AS-estimators)
 
 [Gaussian processes applied](https://github.com/sedgewickmm18/mmfunctions/wiki/WW-II-weather-data-and-Gaussian-processes)
