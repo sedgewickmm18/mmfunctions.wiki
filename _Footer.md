@@ -1,1 +1,2 @@
-<img alt="Analytics Service" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/Footer.png" height="30%" width="100%" />
+
+<p style="text-align: center;">Analytics Service</p>
