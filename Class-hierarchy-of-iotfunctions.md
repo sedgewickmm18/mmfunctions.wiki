@@ -111,7 +111,8 @@ job.execute()
 
 Functions to run sequentially, dimensions to filter and the columns 'layout' are kept in instance variables of the entity type object and thus accessible to the JobController object.
 
-During JobController construction the above mentioned instance variables of the JobController instance, namely the data_writer, are initialized; this is by default a Db2 writer, but for local execution there is a file writer alternative.
+During JobController construction the above mentioned instance variables of the JobController instance, namely the data_writer, are initialized; this is by default a Db2 writer, but for local execution there is a file writer alternative. </br>
+Reading data in contrast is tied to the Database object, stored in the entity type on construction. The database object provides an `execute_job` method that creates a `ServerEntityType` object from the entity type name by reaching out to the Analytics Service REST API and pulling the related metadata and then creates and runs a JobController instance for this entity type.
 
 Prior to execution the JobController builds a job spec: it builds a sequential list of functions to operate on a dataframe, starting with a controller generated function to read data from a data source (usually the shared Db2) and drop null objects and ending with a likewise controller generated step to merge and write back the modified dataframe via data_writer.
 This JobSpec list takes into account dependencies (step A depends on data computed in step B) and pares down columns in its internal data frame to save memory (optional and transient columns not used are dropped).
