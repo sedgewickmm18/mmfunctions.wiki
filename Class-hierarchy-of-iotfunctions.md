@@ -88,14 +88,10 @@ class KMeans2D(BaseTransformer):
 
 Applying the same approach to the pipeline classes yields the following class hierarchy
 
-<img text="class hierarchy" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classes_pipelineC.png" width="100%" height="100%"/>
+<img text="class hierarchy" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline.png" width="100%" height="100%"/>
 
 </br></br>
-Zooming in on the job controller
-
-![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline2.png)
-
-shows 3 prominent instance variables, Db2DataWriter, DataAggregator and DataMerge. These 3 classes implement
+Thus zooming in on the job controller shows 3 prominent instance variables, Db2DataWriter, DataAggregator and DataMerge. These 3 classes implement
 
 * how data from previous pipeline steps is merged with the results of the most recent execution. Data for that purpose is kept in memory in dataframes.
 * how data is aggregated along a pandas dataframes groupby/apply method
@@ -117,14 +113,9 @@ Reading data in contrast is tied to the Database object, stored in the entity ty
 Prior to execution the JobController builds a job spec: it builds a sequential list of functions to operate on a dataframe, starting with a controller generated function to read data from a data source (usually the shared Db2) and drop null objects and ending with a likewise controller generated step to merge and write back the modified dataframe via data_writer.
 This JobSpec list takes into account dependencies (step A depends on data computed in step B) and pares down columns in its internal data frame to save memory (optional and transient columns not used are dropped).
 
-
-
+DataMerge allows to fit results from the various stages, functions in the ordered list to be executed, back into the job controller's internal dataframe. DataMerge can deal with various types of python objects from scalars, numpy arrays to pandas dataframes as long as columns fit.
 
 
 ![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline1.png)
 
-<!--
-Here the full class hierarchy with members.
 
-![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline1.png)
--->
