@@ -138,4 +138,4 @@ Exception: Supplied connection object Parameter is invalid
 ```
 
 because the Db2DataWriter does not support the SQL Alchemy connection object - it needs an ibm_db connection object that in turn doesn't satisfy other calls in the JobController.
-Currently only the FileDataWriter is supported.
+So currently only the FileDataWriter is supported.
