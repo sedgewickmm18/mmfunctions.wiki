@@ -116,6 +116,14 @@ This JobSpec list takes into account dependencies (step A depends on data comput
 
 DataMerge allows to fit results from the various stages, functions in the ordered list to be executed, back into the job controller's internal dataframe. DataMerge can deal with various types of python objects from scalars, numpy arrays to pandas dataframes as long as columns fit.
 
+### DB: Handling data
+
+The DB module provides a database object and a set of table objects all derived from the BaseTable class.
+
+<img text="class hierarchy" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesDB.png" width="100%" height="100%"/>
+
+
+
 <!--
 ![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline1.png)
 -->
