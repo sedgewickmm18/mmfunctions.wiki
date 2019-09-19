@@ -101,6 +101,24 @@ shows 3 prominent instance variables, Db2DataWriter, DataAggregator and DataMerg
 * how data is aggregated along a pandas dataframes groupby/apply method
 * how data after merging and aggregation is written to a SQL database
 
+Job execution starts with constructing a JobController object from an EntityType with jobsettings parameter as in the following example
+
+```
+jobsettings = {'writer_name' : Db2DataWriter, 'db_connection' : db_conn, '_db_schema': 'BLUADMIN', 'save_trace_to_file' : True}
+job = pp.JobController(et, **jobsettings)
+job.execute()
+```
+
+Functions to run sequentially, dimensions to filter and the columns 'layout' are kept in instance variables of the entity type object and thus accessible to the JobController object.
+
+During JobController construction the above mentioned instance variables of the JobController instance, namely the data_writer, are initialized; this is by default a Db2 writer, but for local execution there is a file writer alternative.
+
+Prior to execution the JobController builds a job spec: it builds a sequential list of functions to operate on a dataframe, starting with a controller generated function to read data from a data source (usually the shared Db2) and drop null objects and ending with a likewise controller generated step to merge and write back the modified dataframe via data_writer.
+This JobSpec list takes into account dependencies (step A depends on data computed in step B) and pares down columns in its internal data frame to save memory (optional and transient columns not used are dropped).
+
+
+
+
 
 ![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline1.png)
 
