@@ -91,11 +91,12 @@ Applying the same approach to the pipeline classes yields the following class hi
 <img text="class hierarchy" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline.png" width="100%" height="100%"/>
 
 </br></br>
-Thus zooming in on the job controller shows 3 prominent instance variables, Db2DataWriter, DataAggregator and DataMerge. These 3 classes implement
+Thus zooming in on the job controller shows 4 prominent instance variables, Db2DataWriter, DataAggregator, DataMerge and JobLog. These 4 classes implement
 
 * how data from previous pipeline steps is merged with the results of the most recent execution. Data for that purpose is kept in memory in dataframes.
 * how data is aggregated along a pandas dataframes groupby/apply method
-* how data after merging and aggregation is written to a SQL database
+* how data after merging and aggregation is written to a SQL database and
+* how job logs are stored for later usage; by default the job log is stored on Cloud Object Store.
 
 Job execution starts with constructing a JobController object from an EntityType with jobsettings parameter as in the following example
 
@@ -115,7 +116,6 @@ This JobSpec list takes into account dependencies (step A depends on data comput
 
 DataMerge allows to fit results from the various stages, functions in the ordered list to be executed, back into the job controller's internal dataframe. DataMerge can deal with various types of python objects from scalars, numpy arrays to pandas dataframes as long as columns fit.
 
-
+<!--
 ![class hierarchy](https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/classesPipeline1.png)
-
-
+-->
