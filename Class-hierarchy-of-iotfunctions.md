@@ -118,9 +118,13 @@ DataMerge allows to fit results from the various stages, functions in the ordere
 
 Here a simplified flowchart of job execution: </br>
 
-<img text="class hierarchy" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/PipelineAndData.png" width="60%" height="60%"/>
+<kbd>
+<img text="class hierarchy" src="https://raw.githubusercontent.com/sedgewickmm18/mmfunctions/master/images/PipelineAndData.png" width="100%" height="80%"/>
+</kbd>
 
+</br>
 So far it doesn't capture aggregation and dropping of the `Timestamp` column for output tables.
+</br>
 
 ### DB: Handling data
 
