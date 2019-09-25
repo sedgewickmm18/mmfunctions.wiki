@@ -178,4 +178,4 @@ The BaseRegressor class, super class of SimpleRegressor used here ,defines 2 est
 Currently I haven't specified any _valid_ credentials to Cloud Object Store so the model data from training is not saved.
 
 
-As stated before the problem is quite artificial - for small univariate problems like forecasting max temperature from min temperature plain linear regression would be the preferred approach.
+As stated before the problem is quite artificial - we already know a strong linear correlation between min and max temperatures, so applying plain linear regression would be the preferred approach.
