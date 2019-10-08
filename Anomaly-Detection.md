@@ -8,6 +8,8 @@ https://github.com/sedgewickmm18/mmfunctions/blob/master/AnomalyLauren.ipynb
 
 make use of Spectral Analysis and K-Means detection to find anomalies.
 
+<br><br>
+
 I've used 
 
 [Chapter 4 of Elegant SciPy](https://www.oreilly.com/library/view/elegant-scipy/9781491922927/ch04.html)
