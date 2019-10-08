@@ -14,4 +14,6 @@
 
 [Explore Analytics Service data in a notebook](https://github.com/sedgewickmm18/mmfunctions/wiki/Explore-Analytics-Service-data-in-a-notebook)
 
+[Anomaly Detection](https://github.com/sedgewickmm18/mmfunctions/wiki/Anomaly-Detection)
+
 [What's in my pipeline ?](https://github.com/sedgewickmm18/mmfunctions/wiki/What-is-in-my-pipeline-%3F)
