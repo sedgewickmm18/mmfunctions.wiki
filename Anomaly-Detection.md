@@ -1,6 +1,6 @@
 The two examples 
 
-https://github.com/sedgewickmm18/mmfunctions/blob/master/AnomalyFerreira.ipynb
+https://github.com/sedgewickmm18/mmfunctions/blob/master/AnomalyFerreira-JB.ipynb
 
 and 
 
