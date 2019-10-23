@@ -9,6 +9,13 @@ https://github.com/sedgewickmm18/mmfunctions/blob/master/AnomalyLauren.ipynb
 make use of Spectral Analysis and K-Means detection to find anomalies.
 (Actually it's feature extraction and anomaly detection rolled into a single function for ease-of-use purposes.)
 
+The following notebook shows the integration into the AS Pipeline's JobController
+
+https://github.com/sedgewickmm18/mmfunctions/blob/master/Test_Postgres.ipynb
+
+It uploads Carlos' anomaly data into postgres and initiates a JobController run with the anomaly functions and in the end shows the results.
+
+
 <br><br>
 
 I've used 
