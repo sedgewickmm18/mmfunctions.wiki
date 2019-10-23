@@ -7,6 +7,7 @@ and
 https://github.com/sedgewickmm18/mmfunctions/blob/master/AnomalyLauren.ipynb
 
 make use of Spectral Analysis and K-Means detection to find anomalies.
+(Actually it's feature extraction and anomaly detection rolled into a single function for ease-of-use purposes.)
 
 <br><br>
 
