@@ -49,14 +49,13 @@ I haven't tried this approach yet but will definitively do so before I move any 
 
 [Hyperparameter optimization with Keras](https://towardsdatascience.com/hyperparameter-optimization-with-keras-b82e6364ca53)
 
-### some more pages on the background
+### Some more pages on the background
 
-* My favorite
+* My personal favorite:<br>
+This tutorial starts with computational graphs for tensors and then dives into affine 2d-transformations. Then it introduces the perceptron as binary classifier and how to transform finding a decision boundary into a perceptron with proper matrix and bias vector weights (and a sigmoid as decision boundary function). Next chapter deals introduces loss functions: the problem to find "good weights" for the perceptron is posed as the problem to maximize its weights with regard to the maximum likelihood estimation,  or equivalently minimizing with regard to cross-entropy loss. Next two chapters deal with the minimization process: they start wit hgradient descent with regard to matrix and bias vector and extend this approach to multi-layer perceptrons.
 
 [Deep learning from scratch](https://www.codingame.com/playgrounds/9487/deep-learning-from-scratch---theory-and-implementation/computational-graphs)
 
-* Almost as good (according to my very personal taste)
+* Almost as good as the first reference, again according to my very personal taste.
 
 [Mathematical background of deep learning](https://towardsdatascience.com/https-medium-com-piotr-skalski92-deep-dive-into-deep-networks-math-17660bc376ba)
-
-* 
