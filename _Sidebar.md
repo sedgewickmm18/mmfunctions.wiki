@@ -16,4 +16,6 @@
 
 [Anomaly Detection](https://github.com/sedgewickmm18/mmfunctions/wiki/Anomaly-Detection)
 
+[More on Anomaly Detection - "flatline" revisited](https://github.com/sedgewickmm18/mmfunctions/wiki/More-about-anomaly-detection---handling-%22flatlines%22)
+
 [What's in my pipeline ?](https://github.com/sedgewickmm18/mmfunctions/wiki/What-is-in-my-pipeline-%3F)
