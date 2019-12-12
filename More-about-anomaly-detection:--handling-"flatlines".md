@@ -39,7 +39,13 @@ Suffices to say that this CNN approach is a very quick & very dirty approach.
 
 The first CNN tackles prediction: although it's just a hack without proper data scaling prior to training and no scoring, no systematic accuracy checking, just a few random tests. The second CNN addresses flatline detection: it's as hacky as the first one, with utterly imbalanced data. The only remarkable part is that Dropout (of a quarter of the data) makes model performance significantly worse to the point of non-convergence.
 
-Side comments: 
+This is the model I ended up with for binary classification 
+
+![binary classification model](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/BinClassCNN.png)
+
+Note that I gave up on rendering it as SVG - see below.
+
+#### Side comments: 
 
 * It took me quite some time to get the dimensions right for the input. You have to reshape your numpy arrays and that's the hardest part - 90% of my google searches were about how to get this right and printing `.shape` became my dear friend.
 * Keras is very high-level and it's very easy to define the model to your liking. It's equally easy to mistype and get it utterly wrong: seemingly innocuous typos can take hours to get straightend out. I managed to slip the wrong array for labels into the classification model with floats instead of {0,1} binary labels - took some scratching of the head.
