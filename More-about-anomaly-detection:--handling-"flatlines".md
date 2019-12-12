@@ -31,6 +31,8 @@ Computing the signal energy transforms the two dimensional spectrogram into a 1-
 
 ![Flatline signal energy](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/Flatline%20Detection%20Signal%20Energy.png)
 
+For elliptic envelope we need more than one dimension, so I tend to filter out low, resp. high frequencies and compute signal energies after applying a low-pass, resp. high-pass filter.
+
 ### The convolutional neural network approach
 
 Suffices to say that this CNN approach is a very quick & very dirty approach.
