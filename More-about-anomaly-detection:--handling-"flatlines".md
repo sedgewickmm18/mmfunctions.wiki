@@ -3,7 +3,31 @@ I'm trying to catch flatlines, areas with a significantly lower rate of changes
 
 [Flatlines, spectral analysis, spectral residuals and training a baby CNN](https://github.com/sedgewickmm18/mmfunctions/blob/master/SpectralResidualCNN.ipynb)
 
-Admittedly I have been cheating on the CNN:
+### Starting with the Spectral Residual approach
+
+The basic concept of this approach is to remove the boring part of an image in term of the frequency spectrum: most natural picture's log-spectra can be shown to be quite similar
+
+![average spectrum](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/average_frequency_spectrum.png)
+
+so the idea is to apply Fast Fourier Transformation. Then it computes an image with an averaged spectrum (by applying a convolution kernel on the transformed image), removes this part from the FFT transformation result to get the spectral residual. Applying the inverse FFT we get the saliency map of the original image. Please see here
+
+[Saliency Detection: A Spectral Residual Approach](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.125.5641&rep=rep1&type=pdf)
+
+for the full paper.
+
+This approach carries over to time series data. Computing the Spectral residual and applying the inverse FFT to establish the saliency map 
+
+![Time series saliency map](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/Saliency%20map.png)
+
+so it can be shown that the Saliency map detects the vertical drop anomaly.
+
+### Digging deeper into Spectral Analysis to detect flatlines
+
+
+
+### The convolutional neural network approach
+
+Suffices to say that this CNN approach is a very quick & very dirty approach.
 
 The first CNN tackles prediction: although it's just a hack without proper data scaling prior to training and no scoring, no systematic accuracy checking, just a few random tests. The second CNN addresses flatline detection: it's as hacky as the first one, with utterly imbalanced data. The only remarkable part is that Dropout (of a quarter of the data) makes model performance significantly worse to the point of non-convergence.
 
@@ -15,9 +39,13 @@ Side comments:
 * Need to score the results (no f1, no accuracy yet)
 * I haven't done any systematic hyperparameter tuning - see also last link below.
 
+In the end I managed to nudge the CNN to convergence and got the following result:
 
+![CNN flatline detector](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/CNN%20flatline%20detector.png)
 
-### Here a couple of **external** web pages for convolutional neural networks on timeseries data:
+I'd recommend to extend this approach to multi-class anomalies with more balanced data, equally many examples for each class. Maybe Microsoft's approach of computing the Saliency map and then applying a trained CNN makes sense, see also [here](https://arxiv.org/pdf/1906.03821.pdf) for more information.
+
+#### Here a couple of **external** web pages for convolutional neural networks on timeseries data:
 
 
 * While the company went downhill their guides on tensorflow and keras are still quite valuable
@@ -31,6 +59,7 @@ Side comments:
 * An example on multi-class classification CNN for detecting heartbeat anomalies
 
 [Multi-class CNN for heartbeat anomaly detection](https://medium.com/@CVxTz/heartbeat-classification-detecting-abnormal-heartbeats-and-heart-diseases-from-ecgs-913449c2665)
+[arxiv article - heartbeat anomaly detection](https://arxiv.org/pdf/1805.00794.pdf)
 
 * The ubiquitous Jason Brownlee on CNN and **code examples to get your input data properly reshaped**
 
