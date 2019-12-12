@@ -13,31 +13,50 @@ Side comments:
 * Keras is very high-level and it's very easy to define the model to your liking. It's equally easy to mistype and get it utterly wrong: seemingly innocuous typos can take hours to get straightend out. I managed to slip the wrong array for labels into the classification model with floats instead of {0,1} binary labels - took some scratching of the head.
 * Printing the model graph never worked for me, it only rendered the first half of the model. In the end I resorted to `model.summary()`.
 * Need to score the results (no f1, no accuracy yet)
-*
+* I haven't done any systematic hyperparameter tuning - see also last link below.
+
 
 
 ### Here a couple of **external** web pages for convolutional neural networks on timeseries data:
 
+
 * While the company went downhill their guides on tensorflow and keras are still quite valuable
 
-[https://missinglink.ai/guides/tensorflow/building-convolutional-neural-networks-tensorflow-three-examples/]
-[https://missinglink.ai/guides/keras/keras-conv1d-working-1d-convolutional-neural-networks-keras/]
+[3 example CNNs on tensorflor) https://missinglink.ai/guides/tensorflow/building-convolutional-neural-networks-tensorflow-three-examples/)
+[1D CNN example](https://missinglink.ai/guides/keras/keras-conv1d-working-1d-convolutional-neural-networks-keras/)
 
 * More on 2d CNNs: more on the conceptual level (this one is **in German**)
-[https://jaai.de/convolutional-neural-networks-cnn-aufbau-funktion-und-anwendungsgebiete-1691/]
+[2D CNNs concepts](https://jaai.de/convolutional-neural-networks-cnn-aufbau-funktion-und-anwendungsgebiete-1691/)
 
-An example on multi-class classification CNN for detecting heartbeat anomalies
-[https://medium.com/@CVxTz/heartbeat-classification-detecting-abnormal-heartbeats-and-heart-diseases-from-ecgs-913449c2665]
+* An example on multi-class classification CNN for detecting heartbeat anomalies
 
-The ubiquitous Jason Brownlee on CNN and **code examples to get your input data properly reshaped**
-[https://machinelearningmastery.com/convolutional-layers-for-deep-learning-neural-networks/]
+[Multi-class CNN for heartbeat anomaly detection](https://medium.com/@CVxTz/heartbeat-classification-detecting-abnormal-heartbeats-and-heart-diseases-from-ecgs-913449c2665)
 
-... and as example on binary classification.
-[https://machinelearningmastery.com/binary-classification-tutorial-with-the-keras-deep-learning-library/]
+* The ubiquitous Jason Brownlee on CNN and **code examples to get your input data properly reshaped**
 
-On **tuning** 
+[Jason Brownlee on CNN for binary classification](https://machinelearningmastery.com/convolutional-layers-for-deep-learning-neural-networks/)
+
+* ... and as example on binary classification.
+
+[Jason Brownlee on CNN for binary classification](https://machinelearningmastery.com/binary-classification-tutorial-with-the-keras-deep-learning-library/)
+
+* On **tuning** 
+
 [https://stats.stackexchange.com/questions/352036/what-should-i-do-when-my-neural-network-doesnt-learn]
 
-and this one. I haven't tried this systematic approach yet but will do so before I move CNNs to production !
-[https://towardsdatascience.com/hyperparameter-optimization-with-keras-b82e6364ca53]
+* and this one on a very systematic approach to keras parameter tuning. It describes how to permute through hyperparameter choices and how to visualize the results.
+I haven't tried this approach yet but will definitively do so before I move any of our CNNs to production.
 
+[Hyperparameter optimization with Keras](https://towardsdatascience.com/hyperparameter-optimization-with-keras-b82e6364ca53)
+
+### some more pages on the background
+
+* My favorite
+
+[Deep learning from scratch](https://www.codingame.com/playgrounds/9487/deep-learning-from-scratch---theory-and-implementation/computational-graphs)
+
+* Almost as good (according to my very personal taste)
+
+[Mathematical background of deep learning](https://towardsdatascience.com/https-medium-com-piotr-skalski92-deep-dive-into-deep-networks-math-17660bc376ba)
+
+* 
