@@ -23,7 +23,13 @@ so it can be shown that the Saliency map detects the vertical drop anomaly.
 
 ### Digging deeper into Spectral Analysis to detect flatlines
 
+Starting point is that flatlines should show as areas with exceptionally low activity over the whole spectrum. However, sensitivity of the spectral analysis depends on the window size, i.e. length of the slices. Long slices tend to blur features: this can be clearly shown in the following example of a flatline with 4, 8 or 12 data points and how the various window sizes do in detecting this anomaly
 
+![Flatline spectrum](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/Flatline%20Detection.png)
+
+Computing the signal energy transforms the two dimensional spectrogram into a 1-dimensional function to apply typical anomaly detection methods (like z-scoring etc.)
+
+![Flatline signal energy](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/Flatline%20Detection%20Signal%20Energy.png)
 
 ### The convolutional neural network approach
 
