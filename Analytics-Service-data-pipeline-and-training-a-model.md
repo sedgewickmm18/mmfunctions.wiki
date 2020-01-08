@@ -35,6 +35,9 @@ It then trains a couple of models with different hyperparameters from it and sto
 Here a snippet from the job log output showing model training and the first steps of cross validation
 ![Training 3](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/ModelTraining3.png)
 
+### Short term approach
+
+I propose to turn the notebook above into a line command that asks for parameters like time frame, sets up the environment and drives model training locally.
 
 ### Longer term approach
 
