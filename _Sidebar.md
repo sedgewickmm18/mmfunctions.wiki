@@ -18,4 +18,6 @@
 
 [More on Anomaly Detection - "flatline" revisited](https://github.com/sedgewickmm18/mmfunctions/wiki/More-about-anomaly-detection:--handling-%22flatlines%22)
 
+[Training a model from pipeline data](https://github.com/sedgewickmm18/mmfunctions/wiki/Analytics-Service-data-pipeline-and-training-a-model)
+
 [What's in my pipeline ?](https://github.com/sedgewickmm18/mmfunctions/wiki/What-is-in-my-pipeline-%3F)
