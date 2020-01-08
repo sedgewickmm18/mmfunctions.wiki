@@ -24,7 +24,17 @@ We could take advantage of the estimator group of functions if we could instanti
 
 The [following notebook](https://github.com/sedgewickmm18/mmfunctions/blob/master/ASPipelineModelTraining.ipynb) shows how to instantiate a local pipeline connected to a tenant's database.
 
-Executing the pipeline/job controller instance pulls the training data from the database for the specific time frame. It then trains a couple of models with different hyperparameters from it and stores the best model in the tenant's cloud object store bucket from where it will be pulled for the regular periodic pipeline runs.
+It sets up a dummy entity type to access training data by columns: in the example above we try to predict temperature from pressure and store the predicting in column "predict".
+![Training 1](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/ModelTraining1.png)
+
+Executing the pipeline/job controller instance pulls the training data from the database for the specific time frame. 
+![Training 2](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/ModelTraining2.png)
+
+It then trains a couple of models with different hyperparameters from it and stores the best model in the tenant's cloud object store bucket from where it will be pulled for the regular periodic pipeline runs.
+
+Here a snippet from the job log output showing model training and the first steps of cross validation
+![Training 3](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/ModelTraining3.png)
+
 
 ### Longer term approach
 
