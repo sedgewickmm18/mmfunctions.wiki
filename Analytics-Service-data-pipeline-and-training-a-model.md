@@ -37,7 +37,7 @@ Here a snippet from the job log output showing model training and the first step
 
 ### Short term approach
 
-I propose to turn the notebook above into a line command that asks for parameters like time frame, sets up the environment and drives model training locally.
+I propose to turn the notebook above into a line command that asks for parameters like time frame, sets up the environment and drives model training locally. Code and supporting library would be shipped as a self-sufficient docker container.
 
 ### Longer term approach
 
