@@ -45,6 +45,22 @@ This is the model I ended up with for binary classification
 
 Note that I gave up on rendering it as SVG - see below.
 
+##### Visualizing and exploring the model
+
+After expanding the notebook to save the Keras model as hdf5 file, `Netron` allows for rendering and introspection 
+
+![Netron](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/Netron.png)
+
+Although built for earth science's data, [Panoply](https://www.giss.nasa.gov/tools/panoply/) is well suited to display model architecture
+
+![Panoply1](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/Panoply1.png)
+
+and specific weights
+
+![Panoply2](https://github.com/sedgewickmm18/mmfunctions/blob/master/images/Panoply2.png) .
+
+Admittedly I couldn't make too much sense out of the conv1d weight tensor plot.
+
 #### Side comments: 
 
 * It took me quite some time to get the dimensions right for the input. You have to reshape your numpy arrays and that's the hardest part - 90% of my google searches were about how to get this right and printing `.shape` became my dear friend.
